@@ -102,7 +102,7 @@ public class PenguinWatcher : MonoBehaviour
 
     void RollRandom()
     {
-        randomTimer = Random.Range(3.0f, 15.0f);
+        randomTimer = Random.Range(3.0f, 10.0f);
     }
 
     void ResetTimer()

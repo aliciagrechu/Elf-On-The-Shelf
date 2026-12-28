@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerHide : MonoBehaviour
 {
@@ -8,15 +9,17 @@ public class PlayerHide : MonoBehaviour
 
     [SerializeField] private int regularSpriteDrawOrder;
     [SerializeField] private int hiddenSpriteDrawOrder;
+
+    [SerializeField] private PenguinWatcher penguin;
+    [SerializeField] private GameObject caughtText;
     
     private ObstacleHidingSpot nearestHidingSpot = null;
     private PlayerMovement playerMovement;
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rigidBody;
-    private bool isHidden = false;
     
-    // trigger for caught script
-    public bool IsHidden => isHidden;
+    private bool isHidden = false;
+    private bool isCaught = false;
 
     private void Awake()
     {
@@ -28,6 +31,13 @@ public class PlayerHide : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isCaught)
+        {
+            playerMovement.enabled = false;
+            rigidBody.linearVelocity = Vector2.zero;
+            return;
+        }
+        
         // if not already hidden, hide (disable player movement while hidden)
         if (Keyboard.current.eKey.wasPressedThisFrame && !isHidden && nearestHidingSpot != null)
         {
@@ -46,6 +56,14 @@ public class PlayerHide : MonoBehaviour
             spriteRenderer.sprite = regularSprite;
             spriteRenderer.sortingOrder = regularSpriteDrawOrder;
             isHidden = false;
+        }
+        
+        // if player is caught by penguin, restart level
+        if (!isHidden && penguin.IsWatching)
+        {
+            isCaught = true;
+            caughtText.SetActive(true);
+            Invoke(nameof(RestartLevel), 2.0f);
         }
     }
 
@@ -67,5 +85,10 @@ public class PlayerHide : MonoBehaviour
         {
             nearestHidingSpot = null;
         }
+    }
+
+    void RestartLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
