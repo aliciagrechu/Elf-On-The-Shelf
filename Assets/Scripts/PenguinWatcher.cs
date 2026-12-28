@@ -23,7 +23,7 @@ public class PenguinWatcher : MonoBehaviour
     
     [SerializeField] private Sprite facingAwaySprite;
     [SerializeField] private Sprite watchingSprite;
-    [SerializeField] private Sprite turningSprite;
+    [SerializeField] private Sprite[] turningSprites;
     
     // triggers for vignette
     public bool IsTurningToward => currState == State.TurningToward;
@@ -50,7 +50,6 @@ public class PenguinWatcher : MonoBehaviour
             if (timer >= randomTimer)
             {
                 // start turning!!!!!!!
-                spriteRenderer.sprite = turningSprite;
                 currState = State.TurningToward;
                 ResetTimer();
             }
@@ -66,6 +65,11 @@ public class PenguinWatcher : MonoBehaviour
                 currState = State.FacingPlayer;
                 ResetTimer();
             }
+            else
+            {
+                // keep turning toward
+                spriteRenderer.sprite = turningSprites[TurningFrame()];
+            }
         }
 
         else if (currState == State.FacingPlayer)
@@ -73,7 +77,6 @@ public class PenguinWatcher : MonoBehaviour
             if (timer >= watchingTime)
             {
                 // done watching, start turning away
-                spriteRenderer.sprite = turningSprite;
                 currState = State.TurningAway;
                 ResetTimer();
             }
@@ -89,6 +92,12 @@ public class PenguinWatcher : MonoBehaviour
                 RollRandom();
                 ResetTimer();
             }
+            else
+            {
+                // keep turning away
+                int reverseFrame = turningSprites.Length - 1 - TurningFrame();
+                spriteRenderer.sprite = turningSprites[reverseFrame];
+            }
         }
     }
 
@@ -100,5 +109,10 @@ public class PenguinWatcher : MonoBehaviour
     void ResetTimer()
     {
         timer = 0.0f;
+    }
+
+    int TurningFrame()
+    {
+        return (int)((timer / turningTime) * turningSprites.Length);
     }
 }
