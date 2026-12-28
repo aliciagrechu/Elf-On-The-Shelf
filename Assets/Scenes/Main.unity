@@ -211,6 +211,7 @@ GameObject:
   - component: {fileID: 57326844}
   - component: {fileID: 57326843}
   - component: {fileID: 57326842}
+  - component: {fileID: 57326847}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -231,7 +232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   playerMoveSpeed: 10
-  playerJumpSpeed: 7.5
+  playerJumpSpeed: 10
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -282,7 +283,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6109665494861452491, guid: e94d1b8e0c245f245a280ccc8b461e9c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -382,68 +383,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &206031245
-PrefabInstance:
+--- !u!114 &57326847
+MonoBehaviour:
   m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 965508507}
-    m_Modifications:
-    - target: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 26.19
-      objectReference: {fileID: 0}
-    - target: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.72
-      objectReference: {fileID: 0}
-    - target: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3552031659594236047, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-      propertyPath: m_Name
-      value: SmallObstacle (2)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
---- !u!4 &206031246 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 667730667073799080, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
-  m_PrefabInstance: {fileID: 206031245}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57326841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe6ff4d1450189448a79626cfa9d8d05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHide
+  regularSprite: {fileID: 6109665494861452491, guid: e94d1b8e0c245f245a280ccc8b461e9c, type: 3}
+  hidingSprite: {fileID: 6109665494861452491, guid: e94d1b8e0c245f245a280ccc8b461e9c, type: 3}
+  regularSpriteDrawOrder: 10
+  hiddenSpriteDrawOrder: 0
 --- !u!1001 &234166366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1042,8 +997,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   playerTransform: {fileID: 57326846}
-  xMax: 46
-  xMin: -9
+  xMax: 38
+  xMin: 0
 --- !u!1001 &697040991
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1094,7 +1049,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3552031659594236047, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
       propertyPath: m_Name
-      value: SmallObstacle (5)
+      value: SmallObstacle (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7781823035032713498, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1301,8 +1260,8 @@ Transform:
   m_GameObject: {fileID: 730406717}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.13, y: 0.04, z: 10}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.1, y: 1.17, z: 10}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 515424932}
@@ -1407,6 +1366,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -8434817498273528010, guid: ce997f58285c6f0428613ef3ccb67a05, type: 3}
+    - target: {fileID: 7839187780416628273, guid: 7b40bae3cf651eb419d36f18b5b2bf7d, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7839187780416628273, guid: 7b40bae3cf651eb419d36f18b5b2bf7d, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1
@@ -1525,17 +1488,16 @@ Transform:
   - {fileID: 893776084}
   - {fileID: 1914634277}
   - {fileID: 264973361}
-  - {fileID: 1342111428}
-  - {fileID: 2110217048}
-  - {fileID: 1586636103}
   - {fileID: 1985889148}
+  - {fileID: 1342111428}
   - {fileID: 734710890}
   - {fileID: 1166065315}
+  - {fileID: 2110217048}
   - {fileID: 1870695827}
-  - {fileID: 206031246}
   - {fileID: 1805105551}
   - {fileID: 1167423014}
   - {fileID: 697040992}
+  - {fileID: 1586636103}
   - {fileID: 1621045248}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1615,6 +1577,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 8698371785059925091, guid: a6c4de02ff8175b49a35d798cb2502bb, type: 3}
+    - target: {fileID: 7839187780416628273, guid: 7b40bae3cf651eb419d36f18b5b2bf7d, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1675,7 +1641,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3552031659594236047, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
       propertyPath: m_Name
-      value: SmallObstacle (4)
+      value: SmallObstacle (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7781823035032713498, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1861,6 +1831,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 6560371109538039440, guid: 6b5dec25ec6a247479589296b5e43982, type: 3}
+    - target: {fileID: 8146034541975363223, guid: 19a90d4fedd21b34eabb6aeff2f25a79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8926304768525918319, guid: 19a90d4fedd21b34eabb6aeff2f25a79, type: 3}
       propertyPath: m_Name
       value: LargeObstacle (1)
@@ -2292,7 +2266,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3552031659594236047, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
       propertyPath: m_Name
-      value: SmallObstacle (3)
+      value: SmallObstacle (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7781823035032713498, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2554,6 +2532,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 948530207484136908, guid: a8811c6c832c08848a01f542c41bbaf7, type: 3}
+    - target: {fileID: 8146034541975363223, guid: 19a90d4fedd21b34eabb6aeff2f25a79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8926304768525918319, guid: 19a90d4fedd21b34eabb6aeff2f25a79, type: 3}
       propertyPath: m_Name
       value: LargeObstacle (2)
@@ -2660,6 +2642,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -822651174645389397, guid: d2708f12e6531524b80675b512f04ef9, type: 3}
+    - target: {fileID: 7839187780416628273, guid: 7b40bae3cf651eb419d36f18b5b2bf7d, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7839187780416628273, guid: 7b40bae3cf651eb419d36f18b5b2bf7d, type: 3}
       propertyPath: m_WasSpriteAssigned
       value: 1
@@ -2778,6 +2764,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SmallObstacle (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7781823035032713498, guid: a18b154e50d2d4e4ba57a5e54e8951b6, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2790,6 +2780,6 @@ SceneRoots:
   - {fileID: 515424932}
   - {fileID: 327637782}
   - {fileID: 965508507}
-  - {fileID: 57326846}
   - {fileID: 1421891}
   - {fileID: 1338874569}
+  - {fileID: 57326846}
