@@ -1,11 +1,10 @@
-using System;
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
     [SerializeField] private Transform playerTransform;
-    [SerializeField] private float xMax = 30.0f;
-    [SerializeField] private float xMin = 10.0f;
+    [SerializeField] private float xMax = 40.0f;
+    [SerializeField] private float xMin = 0.0f;
 
     private void LateUpdate()
     {
