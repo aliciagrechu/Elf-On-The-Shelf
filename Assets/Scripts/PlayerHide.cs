@@ -45,6 +45,7 @@ public class PlayerHide : MonoBehaviour
                 new Vector3(nearestHidingSpot.HidePosition.x, transform.position.y, transform.position.z);
             playerMovement.enabled = false;
             rigidBody.linearVelocity = Vector2.zero;
+            spriteRenderer.flipX = false;
             spriteRenderer.sprite = hidingSprite;
             spriteRenderer.sortingOrder = hiddenSpriteDrawOrder;
             isHidden = true;
