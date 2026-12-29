@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e94d1b8e0c245f245a280ccc8b461e9c
+guid: 21510530ecf40bb42a22a9d9af0a3e40
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6109665494861452491
-    second: elf-temp_0
+      213: -3588843895313665920
+    second: Title-screen_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: elf-temp_0
+      name: Title-screen_0
       rect:
         serializedVersion: 2
-        x: 451
-        y: 101
-        width: 685
-        height: 2043
+        x: 0
+        y: 0
+        width: 600
+        height: 400
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bc49dada564e9c450800000000000000
-      internalID: 6109665494861452491
+      spriteID: 080ff71ed7dd13ec0800000000000000
+      internalID: -3588843895313665920
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      elf-temp_0: 6109665494861452491
+      Title-screen_0: -3588843895313665920
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

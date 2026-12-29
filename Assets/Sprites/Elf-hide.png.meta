@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c71d8443559ca7048a2b1adc8254414b
+guid: 1aad8db5c1c1cbb4b92e9c1756e8742c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6721492344528615454
-    second: bg-temp_0
+      213: 6355109036503646719
+    second: Elf-hide_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bg-temp_0
+      name: Elf-hide_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 600
-        height: 300
+        x: 93
+        y: 4
+        width: 124
+        height: 170
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e18b224eca9874d50800000000000000
-      internalID: 6721492344528615454
+      spriteID: ff1cca57ff1e13850800000000000000
+      internalID: 6355109036503646719
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bg-temp_0: 6721492344528615454
+      Elf-hide_0: 6355109036503646719
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
