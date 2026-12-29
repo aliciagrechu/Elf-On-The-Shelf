@@ -386,11 +386,11 @@ MonoBehaviour:
   winMusic: {fileID: 0}
   loseMusic: {fileID: 0}
   creditsMusic: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: f973469acda24774391c7c0463363cf0, type: 3}
+  clickSound: {fileID: 8300000, guid: 865af93ba5ef5254b8297d6425f78d9a, type: 3}
   walkingSound: {fileID: 0}
   jumpSound: {fileID: 0}
   hideSound: {fileID: 0}
-  alarmSound: {fileID: 0}
+  alarmSound: {fileID: 8300000, guid: e84173d897ec0474d9bbb3e97358ea91, type: 3}
 --- !u!82 &215939638
 AudioSource:
   m_ObjectHideFlags: 0
@@ -610,7 +610,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 434768ec3fc647b488b11ea92bef4237, type: 3}
+  m_Resource: {fileID: 8300000, guid: df88298db67cb374b9f3caaff9a409df, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1

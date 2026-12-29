@@ -434,7 +434,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 21a70d2b30f57be4cb6732dcc4173058, type: 3}
+  m_Resource: {fileID: 8300000, guid: 635cf030b25311b409439a41dcb17c55, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -1088,14 +1088,14 @@ MonoBehaviour:
   walkingSource: {fileID: 469752730}
   mainMenuMusic: {fileID: 0}
   gameplayMusic: {fileID: 0}
-  winMusic: {fileID: 8300000, guid: a0f51fdc5c12f46459987b8727f3d3e5, type: 3}
-  loseMusic: {fileID: 8300000, guid: d718e37f9f85f2a4a8a778bd10c341ae, type: 3}
+  winMusic: {fileID: 8300000, guid: 90f1fd511635e55458e2163ea8da6c40, type: 3}
+  loseMusic: {fileID: 8300000, guid: f0a431431466c7340ac866f866ee8292, type: 3}
   creditsMusic: {fileID: 0}
-  clickSound: {fileID: 8300000, guid: f973469acda24774391c7c0463363cf0, type: 3}
-  walkingSound: {fileID: 8300000, guid: 9a8edadb0f897374a8c165009cc3643e, type: 3}
-  jumpSound: {fileID: 8300000, guid: fc13d7799bf4f8646be90c7654517e6e, type: 3}
-  hideSound: {fileID: 8300000, guid: 2ff275cfa751d564390e55a378ed04d7, type: 3}
-  alarmSound: {fileID: 8300000, guid: 9c072a44c2bbf824ab9a6cc684d9eafa, type: 3}
+  clickSound: {fileID: 8300000, guid: 865af93ba5ef5254b8297d6425f78d9a, type: 3}
+  walkingSound: {fileID: 8300000, guid: 9906d5a3983618d4784cb91e3d8b311e, type: 3}
+  jumpSound: {fileID: 8300000, guid: 3f3253a7b0b585140b3c3cd2f66f3528, type: 3}
+  hideSound: {fileID: 8300000, guid: 062322d2aa87b894193c8ce195eff638, type: 3}
+  alarmSound: {fileID: 8300000, guid: e84173d897ec0474d9bbb3e97358ea91, type: 3}
 --- !u!1 &515424928
 GameObject:
   m_ObjectHideFlags: 0
