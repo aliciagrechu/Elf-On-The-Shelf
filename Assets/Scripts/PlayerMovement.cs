@@ -21,7 +21,7 @@ public class PlayerMovement : MonoBehaviour
     private float walkTimer = 0.0f;
 
     private int direction = 0;
-    private bool isJumping = false;
+    private bool jumpRequested = false;
     private bool grounded = true;
     
     void Awake()
@@ -33,19 +33,13 @@ public class PlayerMovement : MonoBehaviour
     
     void Update()
     {
-        // reset every frame
         direction = 0;
 
-        // check if player is currently on the ground to see if they can jump
         Vector2 playerFeetPos = new Vector2(boxCollider.bounds.center.x, boxCollider.bounds.min.y);
         Vector2 groundColliderSize = new Vector2(boxCollider.bounds.size.x * 0.9f, 0.1f);
         Collider2D landed = Physics2D.OverlapBox(playerFeetPos, groundColliderSize, 0.0f, groundLayer);
-        if (landed != null)
-            grounded = true;
-        else 
-            grounded = false;
+        grounded = landed != null && rigidBody.linearVelocityY <= 0.01f;
         
-        // keyboard input
         if (Keyboard.current.dKey.isPressed)
         {
             direction += 1;
@@ -56,30 +50,17 @@ public class PlayerMovement : MonoBehaviour
             direction -= 1;
         }
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (grounded && Keyboard.current.spaceKey.wasPressedThisFrame)
+            jumpRequested = true;
+
+        if (AudioManager.Instance)
         {
-            isJumping = true;
+            if (direction != 0 && grounded && !jumpRequested)
+                AudioManager.Instance.StartWalking();
+            else
+                AudioManager.Instance.StopWalking();
         }
 
-        //walking and jumping sfx
-
-        if (direction != 0 && grounded)
-        {
-            AudioManager.Instance.StartWalking();
-        }
-        else
-        {
-            AudioManager.Instance.StopWalking();
-        }
-
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            isJumping = true;
-            AudioManager.Instance.PlayJump();
-        }
-
-
-        // movement animations
         if (direction < 0)
             spriteRenderer.flipX = true;
         else if (direction > 0)
@@ -103,16 +84,25 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        direction = 0;
+        jumpRequested = false;
+        if (AudioManager.Instance)
+            AudioManager.Instance.StopWalking();
+    }
+
     private void FixedUpdate()
     {
-        // adjust player velocity for left/right movement
         rigidBody.linearVelocity = new Vector2(playerMoveSpeed * direction, rigidBody.linearVelocityY);
 
-        // adjust player velocity for jumping
-        if (isJumping && grounded)
+        if (jumpRequested && grounded)
         {
             rigidBody.linearVelocity = new Vector2(rigidBody.linearVelocityX, playerJumpSpeed);
+            grounded = false;
+            if (AudioManager.Instance)
+                AudioManager.Instance.PlayJump();
         }
-        isJumping = false;
+        jumpRequested = false;
     }
 }

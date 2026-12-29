@@ -9,12 +9,14 @@ public class Goal : MonoBehaviour
     {
         PlayerMovement playerMovement = other.GetComponent<PlayerMovement>();
         PlayerHide playerHide = other.GetComponent<PlayerHide>();
-        rigidBody.linearVelocity = Vector2.zero;
 
-        if (playerMovement != null)
+        if (playerMovement && playerHide && playerHide.enabled && !winScreen.activeSelf)
         {
+            rigidBody.linearVelocity = Vector2.zero;
             playerMovement.enabled = false;
-            playerHide.enabled = false;
+            if (AudioManager.Instance)
+                AudioManager.Instance.PlayWin();
+            playerHide.FinishLevel();
             winScreen.SetActive(true);
         }
     }

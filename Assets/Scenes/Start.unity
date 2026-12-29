@@ -383,13 +383,13 @@ MonoBehaviour:
   walkingSource: {fileID: 0}
   mainMenuMusic: {fileID: 0}
   gameplayMusic: {fileID: 0}
-  winMusic: {fileID: 0}
-  loseMusic: {fileID: 0}
+  winMusic: {fileID: 8300000, guid: 90f1fd511635e55458e2163ea8da6c40, type: 3}
+  loseMusic: {fileID: 8300000, guid: f0a431431466c7340ac866f866ee8292, type: 3}
   creditsMusic: {fileID: 0}
   clickSound: {fileID: 8300000, guid: 865af93ba5ef5254b8297d6425f78d9a, type: 3}
-  walkingSound: {fileID: 0}
-  jumpSound: {fileID: 0}
-  hideSound: {fileID: 0}
+  walkingSound: {fileID: 8300000, guid: 9906d5a3983618d4784cb91e3d8b311e, type: 3}
+  jumpSound: {fileID: 8300000, guid: 3f3253a7b0b585140b3c3cd2f66f3528, type: 3}
+  hideSound: {fileID: 8300000, guid: 062322d2aa87b894193c8ce195eff638, type: 3}
   alarmSound: {fileID: 8300000, guid: e84173d897ec0474d9bbb3e97358ea91, type: 3}
 --- !u!82 &215939638
 AudioSource:

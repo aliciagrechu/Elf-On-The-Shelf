@@ -1085,7 +1085,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicSource: {fileID: 469752730}
   sfxSource: {fileID: 469752730}
-  walkingSource: {fileID: 469752730}
+  walkingSource: {fileID: 469752729}
   mainMenuMusic: {fileID: 0}
   gameplayMusic: {fileID: 0}
   winMusic: {fileID: 8300000, guid: 90f1fd511635e55458e2163ea8da6c40, type: 3}

@@ -8,14 +8,12 @@ public class AudioManager : MonoBehaviour
     public AudioSource sfxSource;
     public AudioSource walkingSource;
 
-    // Background music
     public AudioClip mainMenuMusic;
     public AudioClip gameplayMusic;
     public AudioClip winMusic;
     public AudioClip loseMusic;
     public AudioClip creditsMusic;
 
-    // Sound effects
     public AudioClip clickSound;
     public AudioClip walkingSound;
     public AudioClip jumpSound;
@@ -31,6 +29,13 @@ public class AudioManager : MonoBehaviour
         }
 
         Instance = this;
+        if (!walkingSource || walkingSource == sfxSource)
+        {
+            walkingSource = gameObject.AddComponent<AudioSource>();
+            walkingSource.volume = sfxSource.volume;
+        }
+        walkingSource.loop = true;
+        walkingSource.clip = walkingSound;
         DontDestroyOnLoad(gameObject);
     }
 
@@ -64,15 +69,13 @@ public class AudioManager : MonoBehaviour
     public void StartWalking()
     {
         if (!walkingSource.isPlaying)
-        {
-            walkingSource.clip = walkingSound;
             walkingSource.Play();
-        }
     }
 
     public void StopWalking()
     {
-        walkingSource.Stop();
+        if (walkingSource.isPlaying)
+            walkingSource.Stop();
     }
 
     public void PlayMainMenu()
@@ -89,13 +92,13 @@ public class AudioManager : MonoBehaviour
     public void PlayWin()
     {
         StopWalking();
-        PlayMusic(winMusic);
+        sfxSource.PlayOneShot(winMusic);
     }
 
     public void PlayLose()
     {
         StopWalking();
-        PlayMusic(loseMusic);
+        sfxSource.PlayOneShot(loseMusic);
     }
 }
 

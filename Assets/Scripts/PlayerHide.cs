@@ -28,7 +28,6 @@ public class PlayerHide : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (isCaught)
@@ -38,7 +37,6 @@ public class PlayerHide : MonoBehaviour
             return;
         }
         
-        // if not already hidden, hide (disable player movement while hidden)
         if (Keyboard.current.eKey.wasPressedThisFrame && !isHidden && nearestHidingSpot != null)
         {
             transform.position =
@@ -49,8 +47,9 @@ public class PlayerHide : MonoBehaviour
             spriteRenderer.sprite = hidingSprite;
             spriteRenderer.sortingOrder = hiddenSpriteDrawOrder;
             isHidden = true;
+            if (AudioManager.Instance)
+                AudioManager.Instance.PlayHide();
         }
-        // if already hidden, come out
         else if (Keyboard.current.eKey.wasPressedThisFrame && isHidden)
         {
             playerMovement.enabled = true;
@@ -59,13 +58,22 @@ public class PlayerHide : MonoBehaviour
             isHidden = false;
         }
         
-        // if player is caught by penguin, restart level
         if (!isHidden && penguin.IsWatching)
         {
             isCaught = true;
+            playerMovement.enabled = false;
+            rigidBody.linearVelocity = Vector2.zero;
+            if (AudioManager.Instance)
+                AudioManager.Instance.PlayLose();
             caughtText.SetActive(true);
             Invoke(nameof(RestartLevel), 2.0f);
         }
+    }
+
+    public void FinishLevel()
+    {
+        enabled = false;
+        penguin.enabled = false;
     }
 
     void OnTriggerEnter2D(Collider2D other)

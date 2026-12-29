@@ -50,6 +50,8 @@ public class PenguinWatcher : MonoBehaviour
             {
                 // start turning!!!!!!!
                 currState = State.TurningToward;
+                if (AudioManager.Instance)
+                    AudioManager.Instance.PlayAlarm();
                 ResetTimer();
             }
         }
