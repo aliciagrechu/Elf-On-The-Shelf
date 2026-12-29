@@ -60,7 +60,25 @@ public class PlayerMovement : MonoBehaviour
         {
             isJumping = true;
         }
-        
+
+        //walking and jumping sfx
+
+        if (direction != 0 && grounded)
+        {
+            AudioManager.Instance.StartWalking();
+        }
+        else
+        {
+            AudioManager.Instance.StopWalking();
+        }
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            isJumping = true;
+            AudioManager.Instance.PlayJump();
+        }
+
+
         // movement animations
         if (direction < 0)
             spriteRenderer.flipX = true;
